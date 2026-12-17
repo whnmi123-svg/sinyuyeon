@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신유연(스터디그룹) - 스터디그룹 OC 위키</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Malgun Gothic', '맑은 고딕', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* 나무위키 스타일 커스텀 CSS */
+        body {
+            font-family: 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif;
+            word-break: keep-all;
+        }
+
+        /* 대사 인용구 블럭 스타일 - 신유연 (#2bced3) */
+        .quote-yuyeon {
+            border-left: 4px solid #2bced3;
+            background-color: rgba(43, 206, 211, 0.08);
+            padding: 0.65rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0 0.375rem 0.375rem 0;
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+        .dark .quote-yuyeon {
+            background-color: rgba(43, 206, 211, 0.14);
+            color: #e6f7f8;
+        }
+
+        /* 대사 인용구 블럭 스타일 - 그 외 인물 (#aea992) */
+        .quote-other {
+            border-left: 4px solid #aea992;
+            background-color: rgba(174, 169, 146, 0.12);
+            padding: 0.65rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0 0.375rem 0.375rem 0;
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+        .dark .quote-other {
+            background-color: rgba(174, 169, 146, 0.16);
+            color: #f0eee6;
+        }
+
+        /* 각주 위첨자 스타일 */
+        .footnote-ref {
+            color: #0275d8;
+            font-size: 0.72rem;
+            font-weight: 600;
+            vertical-align: super;
+            cursor: pointer;
+            padding: 0 1px;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .dark .footnote-ref {
+            color: #5dade2;
+        }
+
+        /* 각주 하이라이트 애니메이션 */
+        @keyframes highlightFlash {
+            0% { background-color: rgba(0, 164, 149, 0.45); }
+            100% { background-color: transparent; }
+        }
+        .highlight-target {
+            animation: highlightFlash 2s ease-out;
+            border-radius: 4px;
+        }
+
+        /* 프로필 정보표(Infobox) 스타일 */
+        .infobox-table th {
+            background-color: #00a495;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.45rem 0.6rem;
+            border: 1px solid #d1d5db;
+            font-size: 0.85rem;
+            text-align: center;
+            width: 30%;
+            vertical-align: middle;
+        }
+        .infobox-table td {
+            padding: 0.45rem 0.65rem;
+            border: 1px solid #d1d5db;
+            font-size: 0.86rem;
+            vertical-align: middle;
+        }
+        .dark .infobox-table th {
+            border-color: #374151;
+            background-color: #008075;
+        }
+        .dark .infobox-table td {
+            border-color: #374151;
+            background-color: #1f2023;
+        }
+
+        /* 섹션 접기/펼치기 아이콘 회전 */
+        .section-chevron {
+            transition: transform 0.2s ease;
+        }
+        .section-collapsed .section-chevron {
+            transform: rotate(-90deg);
+        }
+        .section-collapsed + .section-content {
+            display: none;
+        }
+
+        /* 스크롤 부드럽게 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 스포일러 폴더 스타일 */
+        .spoiler-box {
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            overflow: hidden;
+            margin: 0.75rem 0;
+        }
+        .dark .spoiler-box {
+            border-color: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] dark:bg-[#141517] text-[#212529] dark:text-[#e1e3e6] transition-colors duration-200 min-h-screen">
+
+    <!-- 상단 네비게이션 바 (#00a495) -->
+    <header class="sticky top-0 z-40 bg-[#00a495] dark:bg-[#007a6f] text-white shadow-md">
+        <div class="max-w-[1160px] mx-auto px-3 sm:px-4 h-12 flex items-center justify-between gap-2">
+            <!-- 로고 & 제목 -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="#" class="flex items-center gap-2 font-extrabold text-lg tracking-tight hover:opacity-90">
+                    <span class="bg-white/20 w-7 h-7 rounded flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <span>스터디그룹 <span class="font-normal text-sm opacity-90 hidden sm:inline">OC 위키</span></span>
+                </a>
+            </div>
+
+            <!-- 검색창 모양 -->
+            <div class="hidden md:flex items-center bg-white/95 dark:bg-[#1f2023] text-gray-800 dark:text-gray-100 rounded overflow-hidden w-72 lg:w-80 h-8 border border-black/10">
+                <input type="text" placeholder="여기에서 검색" readonly
+                       class="w-full px-3 text-xs bg-transparent outline-none cursor-default placeholder:text-gray-400">
+                <button type="button" class="px-2.5 h-full text-gray-500 hover:text-[#00a495] transition-colors" title="검색">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </button>
+            </div>
+
+            <!-- 우측 유틸 버튼 (모두 접기 / 다크모드 토글) -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="toggleAllBtn" type="button" onclick="toggleAllSections()"
+                        class="px-2.5 py-1 text-xs font-medium bg-white/15 hover:bg-white/25 rounded transition-colors flex items-center gap-1.5"
+                        title="모든 섹션 접기/펼치기">
+                    <i class="fa-solid fa-compress-alt text-[11px]" id="toggleAllIcon"></i>
+                    <span id="toggleAllText">모두 접기</span>
+                </button>
+                <button id="themeToggleBtn" type="button" onclick="toggleTheme()"
+                        class="px-2.5 py-1 text-xs font-medium bg-white/15 hover:bg-white/25 rounded transition-colors flex items-center gap-1.5"
+                        title="라이트/다크 모드 전환">
+                    <i class="fa-solid fa-moon text-xs" id="themeIcon"></i>
+                    <span class="hidden sm:inline" id="themeText">다크 모드</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-[1160px] mx-auto px-2 sm:px-4 py-4 sm:py-6">
+        <article class="bg-white dark:bg-[#1c1d20] border border-gray-300 dark:border-gray-700 rounded-md shadow-sm p-4 sm:p-7">
+
+            <!-- 문서 헤더 -->
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 pb-3 border-b border-gray-200 dark:border-gray-700">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white flex flex-wrap items-center gap-2">
+                        신유연(스터디그룹)
+                    </h1>
+                    <!-- unlisted / custom 배지 -->
+                    <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
+                            <i class="fa-solid fa-link text-[10px]"></i> unlisted (일부 공개)
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300 border border-teal-300 dark:border-teal-700">
+                            <i class="fa-solid fa-sliders text-[10px]"></i> custom
+                        </span>
+                    </div>
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 sm:text-right shrink-0">
+                    최근 수정 시각: 2026-12-17
+                </div>
+            </div>
+
+            <!-- 분류 박스 -->
+            <div class="mt-3 mb-5 px-3 py-2 bg-gray-50 dark:bg-[#252629] border border-gray-300 dark:border-gray-700 rounded text-xs flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-gray-700 dark:text-gray-300 mr-1">분류</span>
+                <a href="#" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">스터디그룹/등장인물</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">비공식 캐릭터</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">유성공업고등학교</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">연백파</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">비서실</a>
+            </div>
+
+            <!-- 상단 2단 레이아웃: 좌측 목차(TOC) + 우측 프로필 표(Infobox) -->
+            <div class="flex flex-col-reverse md:flex-row items-start justify-between gap-6 mb-8">
+                <!-- 좌측 목차 (TOC) -->
+                <nav aria-label="목차" class="w-full md:w-64 lg:w-72 bg-white dark:bg-[#232428] border border-gray-300 dark:border-gray-700 rounded p-4 text-sm shrink-0">
+                    <div class="font-bold text-base mb-2 pb-1 border-b border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100">
+                        목차
+                    </div>
+                    <ol class="space-y-1 text-[13.5px] leading-snug">
+                        <li><a href="#sec-1" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">1.</a> 개요</li>
+                        <li><a href="#sec-2" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">2.</a> 상세</li>
+                        <li><a href="#sec-3" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">3.</a> 성격</li>
+                        <li>
+                            <a href="#sec-4" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">4.</a> 작중 행적
+                            <ol class="pl-4 mt-1 space-y-0.5 text-[13px]">
+                                <li><a href="#sec-4-1" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">4.1.</a> 시즌 1</li>
+                                <li><a href="#sec-4-2" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">4.2.</a> 시즌 2</li>
+                                <li><a href="#sec-4-3" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">4.3.</a> 시즌 3</li>
+                            </ol>
+                        </li>
+                        <li>
+                            <a href="#sec-5" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">5.</a> 전투력
+                            <ol class="pl-4 mt-1 space-y-0.5 text-[13px]">
+                                <li><a href="#sec-5-1" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">5.1.</a> 시즌 1~2</li>
+                                <li><a href="#sec-5-2" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">5.2.</a> 시즌 3</li>
+                                <li><a href="#sec-5-3" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">5.3.</a> 사용 기술</li>
+                            </ol>
+                        </li>
+                        <li><a href="#sec-6" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">6.</a> 인물 관계</li>
+                        <li><a href="#sec-7" class="text-[#0275d8] dark:text-[#5dade2] hover:underline">7.</a> 각주</li>
+                    </ol>
+                </nav>
+
+                <!-- 우측 프로필 표 (Infobox) -->
+                <aside class="w-full md:w-[310px] lg:w-[340px] border-2 border-[#00a495] dark:border-[#008075] rounded overflow-hidden bg-white dark:bg-[#1f2023] shrink-0">
+                    <!-- 인포박스 타이틀 -->
+                    <div class="bg-[#00a495] dark:bg-[#008075] text-white text-center py-2 px-3">
+                        <div class="font-extrabold text-lg leading-tight">신유연</div>
+                        <div class="text-[11px] opacity-90">Shin Yuyeon</div>
+                    </div>
+                    <!-- 대표 이미지 -->
+                    <div class="bg-white dark:bg-[#18191c] border-b border-gray-300 dark:border-gray-700 p-2 flex items-center justify-center">
+                        <img src="https://postimg.cc/G9HkpyZJ"
+                             alt="신유연 프로필 이미지"
+                             class="w-full h-auto max-h-[420px] object-contain rounded"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x480/1e293b/2bced3?text=Shin+Yuyeon';">
+                    </div>
+                    <!-- 정보 테이블 -->
+                    <table class="w-full border-collapse infobox-table">
+                        <tbody>
+                            <tr>
+                                <th>이름</th>
+                                <td>신유연</td>
+                            </tr>
+                            <tr>
+                                <th>성별</th>
+                                <td>여자</td>
+                            </tr>
+                            <tr>
+                                <th>생일</th>
+                                <td>8월 26일</td>
+                            </tr>
+                            <tr>
+                                <th>신체</th>
+                                <td>신장 162.3cm</td>
+                            </tr>
+                            <tr>
+                                <th>가족 관계</th>
+                                <td>
+                                    신유철 (아버지 / 고인)<br>
+                                    하연화 (어머니 / 고인)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>소속</th>
+                                <td>
+                                    세화중학교 (졸업)<br>
+                                    유성공업고등학교 (재학중)<br>
+                                    YB (비서실)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>격투 스타일</th>
+                                <td>특공무술, 단검술, 파쿠르</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </aside>
+            </div>
+
+            <!-- 1. 개요 -->
+            <section id="sec-1" class="mb-7">
+                <h2 class="section-header flex items-center gap-2 text-xl font-bold border-b border-gray-300 dark:border-gray-600 pb-1.5 mb-3 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">1.</span> 개요
+                </h2>
+                <div class="section-content text-[15px] leading-relaxed">
+                    <p>네이버 웹툰 스터디그룹의 비공식 캐릭터.</p>
+                </div>
+            </section>
+
+            <!-- 2. 상세 -->
+            <section id="sec-2" class="mb-7">
+                <h2 class="section-header flex items-center gap-2 text-xl font-bold border-b border-gray-300 dark:border-gray-600 pb-1.5 mb-3 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">2.</span> 상세
+                </h2>
+                <div class="section-content text-[15px] leading-relaxed space-y-3">
+                    <!-- 상세 이미지 -->
+                    <figure class="my-3 flex flex-col items-start">
+                        <img src="https://postimg.cc/gxYjx9nM"
+                             alt="작중 신유연의 모습"
+                             class="w-full max-w-[420px] h-auto rounded-lg border border-gray-300 dark:border-gray-700 shadow-sm object-contain bg-gray-50 dark:bg-[#18191c]"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/420x320/1e293b/2bced3?text=Shin+Yuyeon';">
+                        <figcaption class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                            작중 신유연의 모습
+                        </figcaption>
+                    </figure>
+                    <p>유성공고에 재학 중이며, 학년 불문 인싸로 유명하다. 박건엽이 어디 있든 뺀질나게 그를 찾아간다.</p>
+                    <p>학교의 인싸, 인천의 정보통으로 모든 소문을 알고 있으며, 보통 학생들 사이에서 일어난 모든 일은 신유연이 전해 듣는다.<a class="footnote-ref" id="fnref-1" onclick="openFootnote(1)">[1]</a></p>
+                    <p>친절한 듯하지만 어딘가 쎄하기도 한, 말 그대로 착한 일진. 모든 친구들에게 친절하다. 그녀에게 시비를 걸기 전까지는...</p>
+                    <p>얼굴이 매우 예쁘다는 언급이 자주 나온다. 시즌 1에서는 그냥 단순한 엑스트라 정도인 줄 알았으나... 시즌 2에서 연백파 비서실 주임 타이틀을 단 비서실장의 양딸이었다는 반전을 보여준다.</p>
+                </div>
+            </section>
+
+            <!-- 3. 성격 -->
+            <section id="sec-3" class="mb-7">
+                <h2 class="section-header flex items-center gap-2 text-xl font-bold border-b border-gray-300 dark:border-gray-600 pb-1.5 mb-3 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">3.</span> 성격
+                </h2>
+                <div class="section-content text-[15px] leading-relaxed">
+                    <p>기본적으로 웃고 있으며 매사 가볍고, 걱정 없고, 장난기 많고, 밝은 모습을 보여준다. 시즌 1에서는 박건엽을 짝사랑하는 귀여운 여학생 정도로만 보였지만, 시즌 3로 가서는 사실 제정신으로 살지 못해 미쳐버려서 오히려 밝은 모습이 나온다는 묘사가 종종 발견된다.<a class="footnote-ref" id="fnref-2" onclick="openFootnote(2)">[2]</a></p>
+                </div>
+            </section>
+
+            <!-- 4. 작중 행적 -->
+            <section id="sec-4" class="mb-7">
+                <h2 class="section-header flex items-center gap-2 text-xl font-bold border-b border-gray-300 dark:border-gray-600 pb-1.5 mb-3 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">4.</span> 작중 행적
+                </h2>
+                <div class="section-content text-[15px] leading-relaxed space-y-5">
+
+                    <!-- 4.1. 시즌 1 -->
+                    <div id="sec-4-1">
+                        <h3 class="text-lg font-bold border-b border-gray-200 dark:border-gray-700 pb-1 mb-2.5">
+                            <span class="text-[#0275d8] dark:text-[#5dade2]">4.1.</span> 시즌 1
+                        </h3>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>5화</strong>: 학교에서 파쿠르를 하다가 떨어져 발목이 살짝 다친 상태로 첫 등장한다. 박건엽이 이를 발견하고 양호실에서 치료를 해준다. 그때 같은 세화중을 나왔다는 사실이 알려진다. 신유연은 박건엽의 존재를 알고 있었지만, 얼굴은 처음 봤고 잘생긴 얼굴에 첫눈에 반한다.</li>
+                            <li><strong>8화</strong>: 자신을 도와준 박건엽에게 반해 뒤를 졸졸 따라다닌다.</li>
+                            <li><strong>23화</strong>: 스터디그룹의 다른 멤버인 이지우에게 찰싹 붙어서 입부를 망설이다가 이미 많은 스케줄로 인해 바빠 들어가지 못해 아쉬워한다.</li>
+                            <li><strong>24화</strong>: 길에서 다른 학교 애들에게 번호를 따인다.</li>
+                            <li><strong>28화</strong>: 어째서인지 상비군 테스트를 하는 자리에 몰래 숨어서 지켜보고 있었다. 그저 길을 잘못 들어 숨은 평범한 학생의 모습으로 나오나...<a class="footnote-ref" id="fnref-3" onclick="openFootnote(3)">[3]</a></li>
+                            <li><strong>32화</strong>: 안티의 흔적을 계속 쫓는 박건엽에게 접근해 자신의 정보통을 빌려줄 테니 대신 사귀자고 제안한다.</li>
+                            <li><strong>33화</strong>: 비밀연애를 조건으로 티 안 나게 박건엽과 연애하며 좋아하는 모습으로 나온다.</li>
+                            <li><strong>42화</strong>: 안티의 번호를 알려주지만, 이미 바뀐 번호여서 박건엽이 아쉬워한다. 나중에 안티와 과거 친구였던 이준에게 번호를 보여주자, 그 번호는 자신과 연을 끊기 전 번호였다고 설명한다.<a class="footnote-ref" id="fnref-4" onclick="openFootnote(4)">[4]</a></li>
+                            <li><strong>52화</strong>: 박건엽과 데이트를 해 신난 모습이었지만, 데이트라기엔 박건엽의 연백파에 대한 질문 공세로 약간 흥이 식어버린다. 그걸 눈치챈 박건엽은 데이트에 집중하려고 노력하지만 실패한다. 그렇지만 신유연은 데이트를 했다는 사실에 좋아한다.</li>
+                            <li><strong>53화</strong>: 박건엽에게 파쿠르를 보여준다. 건물을 위험하게 뛰어다니며 재롱을 부리는 신유연에게 박건엽은 조심하라고 말한다. 박건엽 눈엔 신유연이 못 말리는 천방지축 헐랭이로 보이는 듯 연출된다.</li>
+                            <li><strong>69화</strong>: 과거 마민환을 포함한 다른 친구들과 노래방에 갔던 것을 떠올리며 정도훈과 같이 박건엽에게 마민환에 대한 정보를 알려준다.</li>
+                            <li><strong>81화</strong>: 박건엽이 슬슬 목표를 이루고 있으니 정보를 받기 위해 사귄 신유연과 헤어져야겠다는 생각을 하는 회상 장면에 등장한다.</li>
+                            <li><strong>92화</strong>: 어딘가 어두운 건물 안에서 초조한 듯 손톱을 물어뜯는다. 여기서는 박건엽을 걱정하는 장면으로 나오지만...<a class="footnote-ref" id="fnref-5" onclick="openFootnote(5)">[5]</a></li>
+                            <li><strong>시즌 1 에필로그</strong>: 박건엽에게 온 연락 메시지 알림창을 슥 본다.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 4.2. 시즌 2 -->
+                    <div id="sec-4-2">
+                        <h3 class="text-lg font-bold border-b border-gray-200 dark:border-gray-700 pb-1 mb-2.5">
+                            <span class="text-[#0275d8] dark:text-[#5dade2]">4.2.</span> 시즌 2
+                        </h3>
+                        <ul class="list-disc pl-5 space-y-2.5">
+                            <li>
+                                <strong>시즌 2 2화</strong>: 헤어지자는 박건엽을 붙잡는다.
+                                <blockquote class="quote-yuyeon">"건엽아, 난 아직 너에게 쓸모가 있어...!"</blockquote>
+                                <blockquote class="quote-yuyeon">"나는 인천에서 일어나는 학교 소식뿐만 아니라, 어느 기업들의 더러운 일도 소식으로 들어온다구..."</blockquote>
+                                <p>인천의 넓은 정보통이라고 말하며 아직 자신의 쓸모를 주장한다. 이에 박건엽은 아직 그녀가 쓸모가 있다고 판단해 헤어지지는 않는다. 다만</p>
+                                <blockquote class="quote-other">"이전처럼 널 대해주지는 못해. 너도 이제 슬슬 알잖아. 난 해야 하는 일이 있고, 너에게 신경 써주거나 잘해줄 자신이 없어."</blockquote>
+                                <blockquote class="quote-other">"...그래도 괜찮으면 만나."</blockquote>
+                                <p>박건엽의 말에 신유연은 괜찮다며 고개를 끄덕인다.</p>
+                            </li>
+                            <li><strong>시즌 2 16화</strong>: 학교에 더 이상 나오지 않고 정장 차림의 박건엽에게 걱정스러운 얼굴로 다가간다. 교복을 입고 친구들과 노래방에 가다가 우연히 만난 것인데, 교복을 입은 신유연, 정장을 입은 박건엽의 세상이 대비되어 보인다.</li>
+                            <li>
+                                <strong>시즌 2 20화</strong>: 윤가민과 이준이 박건엽을 찾으려는데 마침 저 멀리 복도에서 통화 중인 신유연을 발견한다.
+                                <blockquote class="quote-yuyeon">"웅~ 거녀바~ 난 별일 없어! 응? 학교? 학교도 별일 없지~ 뭐, 맨날 쌈박질하는 게 일상이잖아~ 알겠어! 끊어~"</blockquote>
+                                <p>통화 내용을 듣고 달려와 박건엽이냐고 묻지만, 놀란 신유연은 무서운 몰골로 달려오는 둘을 보고 놀라 파쿠르를 선보이며 창문 밖으로 도망친다.</p>
+                            </li>
+                            <li><strong>시즌 2 33화</strong>: 박건엽이 장민희를 찾는다는 사실을 알게 된다. 장민희와 최세원 전부 자신의 친한 친구들이었기에 쉽게 위치를 알려주지는 못하고 갈등한다. 결국 장민희의 인스타 계정을 알려준다.<a class="footnote-ref" id="fnref-6" onclick="openFootnote(6)">[6]</a> 절대 다치게 하지는 말라고 당부한다.</li>
+                            <li><strong>시즌 2 43화</strong>: 팔에 붕대를 감고 퇴원해서 홀로 길을 걷는 박건엽 옆에 나타난다. 자연스럽게 그와 같이 걷는다. 달콤한 연인 사이가 아닌, 어쩐지 관계가 위태로움을 느끼는 신유연의 표정이 보인다.</li>
+                            <li>
+                                <strong>시즌 2 44화</strong>: 마민환을 만난 뒤 신유연을 불러내 만난다. 그리고 또 한 번 이별을 고한다. 전처럼 신유연은 그를 붙잡지만, 박건엽은 이젠 진짜 질린다는 표정을 짓는다.
+                                <blockquote class="quote-other">"너도 참 정성이다. 이렇게 못 해주는 사람이랑 계속 만나고 싶어? 너도 알잖아. 난 네 정보가 필요해서 만나는 거야."</blockquote>
+                                <blockquote class="quote-other">"이제 난 원했던 자리에 갔어. 이제 너랑 만날 이유가 없으니 그만 귀찮게 해. 슬슬 짜증나니까."</blockquote>
+                                <p>신유연은 충격을 받은 얼굴로 멍하니 그를 바라보다가 곧 울 것 같은 얼굴로 후회할 거라며 말한 뒤 그를 노려본다. 박건엽은 자신이 일부러 모진 말을 한 게 맞았다. 신유연이 이 더러운 일에 엮일까 걱정해서 연을 끊은 것이다.<a class="footnote-ref" id="fnref-7" onclick="openFootnote(7)">[7]</a></p>
+                            </li>
+                            <li><strong>시즌 2 84화</strong>: 어쩐지 박건엽한테 붙어다니던 그 여자애가 안 보인다고 말하는 윤가민의 회상 장면에 등장한다. 옆에서 이지우가 대차게 까였나 봐. 라는 말을 한다.</li>
+                            <li><strong>시즌 2 85화</strong>: 검은 실루엣이 박건엽을 지나친다. 박건엽은 인기척에 고개를 돌리지만, 아무도 없었다. 회의가 끝난 지영현이 입맛이 없어 밥을 안 먹는 박건엽을 두고 신유연과 식사하러 간다.</li>
+                            <li><strong>시즌 2 88화</strong>: 지영현, 마민환과 연백파 비서실 층에서 대화하는 것을 엿듣는 실루엣이 보인다. 박건엽이 고개를 돌려 신주임이라는 사람의 책상을 본다. 마민환은 킥킥 웃으며 내부 말고 외부 활동을 뛰어서 회사에서 얼굴 보기 힘든 사람이라고 한다. 지영현이 네 사수가 될 사람이니 기대하라는 말을 전한다.</li>
+                            <li><strong>시즌 2 에필로그</strong>: 검은 실루엣으로 등장.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 4.3. 시즌 3 -->
+                    <div id="sec-4-3">
+                        <h3 class="text-lg font-bold border-b border-gray-200 dark:border-gray-700 pb-1 mb-2.5">
+                            <span class="text-[#0275d8] dark:text-[#5dade2]">4.3.</span> 시즌 3
+                        </h3>
+                        <ul class="list-disc pl-5 space-y-2.5">
+                            <li><strong>시즌 1, 2 요약 시즌 3 예고</strong>: 검은 실루엣에서 정장을 입은 신유연의 차가운 표정이 드러난다.</li>
+                            <li><strong>시즌 3 1화</strong>: 스터디그룹 멤버들이 찾아와 곧 박건엽이 제적이라는 말을 전하지만, 전과는 다른 시큰둥한 얼굴로 그 녀석 제적이 내 알 바가 아니라고 말한다.</li>
+                            <li>
+                                <strong>시즌 3 2화</strong>: 학교에서 돌아온 신유연이 교복에서 정장으로 갈아입는다.
+                                <blockquote class="quote-yuyeon">"오늘은 외근이 아니니까 치마에 스타킹 신어야지~"</blockquote>
+                                <p>라며 흥얼거린다.</p>
+                            </li>
+                            <li><strong>시즌 3 3화</strong>: 주헌 실장이 박건엽을 부른다. 그를 따라간 박건엽은 비서실에 놓인, 계속 의문이던 잠긴 문 앞으로 데려간다. 주헌은 오늘 신주임이 바쁘지 않은 날이니 첫 얼굴 대면을 하라고 말한다. 비번 키를 열자, 아담하고 서류가 전부 보안 잠금키에 보관되어 있는 사무실이 나타난다. 그리고 그 방에서 서류철을 정리하는 익숙한 뒷모습을 발견한다. 박건엽은 고개를 돌려 자신을 본 신유연을 마주하고 크게 당황하여 눈빛이 흔들린다. 주헌이 그런 박건엽에게 네 사수인 신주임이다. 라고 정식적으로 소개를 마친다. 신유연은 박건엽에게 악수하자는 듯 손을 내밀면서 웃으며 인사한다. 마치 처음 보는 사람을 대하는 태도였지만, 눈빛이 쎄해 박건엽은 속으로 ㅈ됐다...!를 외친다.</li>
+                            <li><strong>시즌 3 6화</strong>: 조승하와 박건엽이 대립을 끝내고 가던 길에 조승하와 마주친다. 조승하는 조직에 여자애도 있냐며 놀란 태도 외엔 별다른 반응을 보이지 않는다.</li>
+                            <li>
+                                <strong>시즌 3 11화</strong>: 지영현과의 싸움을 끝내고 너덜해진 박건엽 앞에 나타나 지금이라도 늦지 않았으니 학교에 돌아갈 것을 제안한다. 하지만 걱정해서가 아닌, 그냥 그를 긁는 말이었다. 진짜 목표를 이룰 수 있는 사람인지 떠보려는 눈치였다.
+                                <blockquote class="quote-yuyeon">"건엽아 너 사람 죽일 수 있어?"</blockquote>
+                                <blockquote class="quote-other">"복수를 위해서 못 할 짓이 어디 있어."</blockquote>
+                                <p>이에 신유연은 모호한 미소를 보이며 박건엽의 어깨를 툭툭 치고 지나간다.</p>
+                            </li>
+                            <li><strong>시즌 3 13화</strong>: 지영현을 이기고 당당하게 자리에 오른 박건엽에게 웃으며 내가 예전에 말했던 후회하게 될 거라는 말은, 사실 여기서 날 만나서 후회할 거란 말이 아니야. 라며 의미심장한 표정을 짓는다.</li>
+                            <li><strong>시즌 3 17화</strong>: 총을 쏘고야 만 박건엽을 보며 히죽 웃는다. 마냥 기뻐하는 표정은 아닌 모호한 표정.</li>
+                            <li>
+                                <strong>시즌 3 22화</strong>: 목에 피 흘리는 주헌을 내려다본다.
+                                <!-- 신유연 과거사 스포일러 접기/펼치기 폴더 (기본 접힘) -->
+                                <div class="spoiler-box" id="spoiler-past">
+                                    <button type="button" onclick="toggleSpoiler()"
+                                            class="w-full px-3.5 py-2 bg-gray-100 dark:bg-[#2a2c31] hover:bg-gray-200 dark:hover:bg-[#32353b] flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-100 transition-colors">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                                            신유연 과거사 (스포일러 주의)
+                                        </span>
+                                        <span id="spoilerToggleLabel" class="text-xs font-medium text-[#0275d8] dark:text-[#5dade2]">[ 펼치기 · 접기 ]</span>
+                                    </button>
+                                    <div id="spoilerContent" class="hidden p-4 bg-white dark:bg-[#1a1b1e] border-t border-gray-300 dark:border-gray-600 text-[14.5px] leading-relaxed space-y-2.5">
+                                        <p>신 YB건물, 즉 이 회사의 땅은 원래 신유연의 부모님 소유였다. 그러나 이 땅을 헐값에 넘기지 않을 거라는 신유연의 부모님을 자살로 위장해 살해한다. 이미 YB, 즉 연백파는 경찰들도 포섭되어 있기에 위장은 쉬웠다. 신유연의 자택에서 부모님 모두 목을 매 자살한 것 같은 연출이 나온다. 5살 신유연은 이를 목격하고 큰 충격에 빠진다. 고아가 된 신유연을 데려와 보호자가 된 건 다름 아닌 주헌이었다. 주헌 비서실장은 신유연을 연백파를 위해 일하는 살인청부를 시킬 작정으로 키운다. 격투가 아닌, 오로지 전투불능으로 만드는 위험한 기술들만 가르쳤다. 자신을 키운 주헌이 사실 헐값에 땅을 얻기 위해 부모님을 죽인 원수라는 사실을 13살에 알게 된다. 그때부터 속내를 들키지 않기 위해 밝은 표정을 짓고 가볍게 구는 아이가 되어갔다. 그렇게 15살에 비서실에 들어가 극비 정보를 다루는 자리를 맡게 되었다.<a class="footnote-ref" id="fnref-8" onclick="openFootnote(8)">[8]</a> 신유연은 온갖 연백파의 기밀 정보를 다루고 있었으며, 이미 박건엽이 오정화의 아들인 것을 알았지만, 같은 고통이 있고 같은 중학교 학생이었기에 침묵했다. 신유연은 늘 주헌에게 복수를 꿈꿔왔고, 자신처럼 피연백에게 복수하려는 박건엽을 역으로 이용해 주헌도 죽일 생각이었다.</p>
+                                        <p>사실 신유연도 박건엽을 어느 정도 이용해서 만난 것이다. 그렇지만 좋아하는 마음도 진심이었기에, 그가 이 일을 그만뒀으면 했지만, 순간 정신이 일그러지는 연출이 나온다.</p>
+                                        <blockquote class="quote-yuyeon">"그동안 주헌 아저씨가 시켜서 죽이거나 다치게 한 사람들이 몇 명이지? 복수하기 위해 기다린 시간은 얼마나 긴데? 여기서 포기할 거야? 건엽이랑 같이 복수를 이뤄내자. 그러면... 그러면 되는 거잖아."</blockquote>
+                                        <p>그리고 유연은 주헌의 숨이 아직 붙은 걸 보고 놀란 뒤 칼을 드는 연출로 컷이 마무리된다.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><strong>시즌 3 27화</strong>: 화풀이하는 박건엽 앞에 나타나 잔인하게 같이 싸운다. 신유연의 전투력을 처음 본 박건엽은 역시 비서실 소속이 맞구나. 라며 놀란다.</li>
+                            <li><strong>시즌 3 29화</strong>: 소천섭과 싸우는 박건엽을 밝게 응원한다. 안티가 정신 사납다고 조용히 하라고 하지만 안티의 말은 싹 무시한다.</li>
+                            <li><strong>시즌 3 40화</strong>: 스터디그룹원은 신유연이 비서실 소속이라는 사실을 듣지만 믿지 않는다. 그들이 본 신유연은 정말 평범한 학생이었기 때문이었다.</li>
+                            <li><strong>시즌 3 57화</strong>: 피연백과 비서실 사람들과 같이 등장한다. 피연백이 박건엽에게 노아라고 부르자, 심장이 내려앉은 표정으로 동공이 흔들린다.</li>
+                            <li><strong>시즌 3 58화</strong>: 절망해 주저앉은 박건엽을 향해 달려가 나이프를 빼 들고 그를 보호한다. 피연백과 비서실 사람들이 놀라 당황해한다. 사랑놀음 그만하고 이리 오라는 권호열 이사의 외침에도 고개를 흔들며 거부한다. 몇몇이 더 그녀를 회유하지만 신유연은 박건엽을 건들면 죽여버릴 것이라는 경고만 날린다. 윤가민과 이준, 이지우는 이 장면을 보고 신유연이 정말 연백파의 비서실 소속임을 깨달았다.</li>
+                            <li><strong>시즌 3 59화</strong>: 송하수의 차에 올라타 기절한 박건엽의 무릎에 털썩 앉는다. 윤가민이 진짜 연백파였냐는 질문에 방금까진 그랬지~ 이젠 아냐! 라며 밝게 대답한다. 죽일 테면 죽여보라지~ 라며 킥킥 웃는다.</li>
+                            <li><strong>시즌 3 62화</strong>: 차이나타운에 박건엽을 감금하는 걸 반대하지만, 윤가민의 부탁에 결국 한발 물러난다. 그리고 같이 차이나타운으로 가 박건엽이 앉을 조금 후진 의자를 직접 골라온다.<a class="footnote-ref" id="fnref-9" onclick="openFootnote(9)">[9]</a></li>
+                            <li><strong>시즌 3 64화</strong>: 안태환의 회상에서 안태환에게 박건엽의 정체를 피연백에게 발설하면 네 목을 무딘 칼로 썰어주겠다고 으르렁거리며 협박한다.</li>
+                            <li><strong>시즌 3 80화</strong>: 묶인 박건엽에게 밥을 먹이다가 지영현을 보고 자리를 피해준다.</li>
+                            <li><strong>시즌 3 88화</strong>: 오장호 병문안에 과일을 들고 오며 등장. 비서실 소속만 아는 정보들을 공유해준다. 이후 습격 당시 유공 바람막이 차림에 모자를 쓰고 혼자 회사 카드키를 찍고 느긋하게 들어가는 연출이 있다. 회사 내부를 잘 알아 최희원을 데리고 숨어 다니며 건물 내부 탐색을 돕는다.</li>
+                            <li><strong>시즌 3 117화</strong>: 최희원 옆에 같이 서서 쌍욕을 한다.</li>
+                            <li>
+                                <strong>시즌 3 마지막화</strong>: 박건엽과 만나 그날 주헌을 죽일 수 있었지만, 살려줬다고 털어놓는다.
+                                <blockquote class="quote-yuyeon">"우리 부모님이 날 키운 건 5년이야, 근데 주헌 아저씨는 10년 넘게 키웠잖아. 좋으나 싫으나 부모나 마찬가지라구..."</blockquote>
+                                <blockquote class="quote-yuyeon">"내 손에 더러운 일을 잔뜩 쥐어주고, 친부모를 죽였지만, 두 번이나 내 눈앞에서 보호자를 잃는 건 싫었나 봐. 정신 차리니 지혈하고 있었지 뭐야?"</blockquote>
+                                <blockquote class="quote-yuyeon">"그 양반도 양심은 있는지, 그동안 내가 죽인 사람들 전부 자기 짓이라고 말했대. 그래서 나도 감옥 신세는 면했지. 흥, 살아서 고통받아라!"</blockquote>
+                                <p class="mt-2">신유연은 늘 시키는 대로 사람을 죽였을 뿐, 자신의 의지로 사람을 죽인 적은 없었다. 주헌만큼은 자신의 의지로 죽이겠다 했지만, 막상 백 퍼센트 내 의지로 사람을 죽인다는 선택지가 생각보다 너무 무겁게 느껴졌다고 회상한다. 늘 사이코패스처럼 연출되었지만, 그냥 환경이 그렇게 만든 것이다.</p>
+                                <p class="mt-1">후련한 얼굴로 박건엽과 마주 보고 웃는다.</p>
+                                <p class="mt-1">이후 유명 인플루언서로 TV 광고 출연까지 했다고 언급된다.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 5. 전투력 -->
+            <section id="sec-5" class="mb-7">
+                <h2 class="section-header flex items-center gap-2 text-xl font-bold border-b border-gray-300 dark:border-gray-600 pb-1.5 mb-3 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">5.</span> 전투력
+                </h2>
+                <div class="section-content text-[15px] leading-relaxed space-y-5">
+
+                    <div id="sec-5-1">
+                        <h3 class="text-lg font-bold border-b border-gray-200 dark:border-gray-700 pb-1 mb-2">
+                            <span class="text-[#0275d8] dark:text-[#5dade2]">5.1.</span> 시즌 1~2
+                        </h3>
+                        <p>작품 초반에는 최희원과 같이 싸울 줄 모르는 단순 엑스트라로 등장. 하지만 파쿠르를 이용한 도망치기는 아주 뛰어난 걸로 표현된다. 몸기술이 좋다는 언급만 있다.</p>
+                    </div>
+
+                    <div id="sec-5-2">
+                        <h3 class="text-lg font-bold border-b border-gray-200 dark:border-gray-700 pb-1 mb-2">
+                            <span class="text-[#0275d8] dark:text-[#5dade2]">5.2.</span> 시즌 3
+                        </h3>
+                        <blockquote class="quote-other">
+                            "...내가 그동안 본 모습은 뭐지? 저건 싸움꾼이 아냐, ... 살인하기 위해 태어난 사람 같아."
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">— 박건엽 대사 中</div>
+                        </blockquote>
+                        <p class="mt-2">시즌 3에서 정체가 공개되며 신유연을 암살자나 살인마라 부르는 사람들이 나온다. 그렇지만 박건엽은 그 살벌한 별명으로 불리는 신주임이 신유연인 것을 몰랐다.</p>
+                        <blockquote class="quote-yuyeon">
+                            "싸움도 체력이야. 적당히 살려두면서 싸우는 건 비효율적이라구~"
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">— 신유연 대사 中</div>
+                        </blockquote>
+                        <p class="mt-2">수많은 조직원들을 단 몇 수만에 전투 불능 상태로 만든다. 한 조직원이 나이프를 손에서 떨어뜨리게 만들지만, 특공무술로 조직원들의 관절을 꺾고, 낭심을 차고, 눈을 찌르는 등, 치명적인 약점을 공격하며 싸운다. 윤가민의 언페어플레이만 뭉쳐둔 느낌.</p>
+                    </div>
+
+                    <div id="sec-5-3">
+                        <h3 class="text-lg font-bold border-b border-gray-200 dark:border-gray-700 pb-1 mb-2">
+                            <span class="text-[#0275d8] dark:text-[#5dade2]">5.3.</span> 사용 기술
+                        </h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>특공무술</strong>: 인체 급소 타격, 관절 꺾기, 메치기, 그리고 주변 사물을 활용하는 무기술 및 실전 제압술</li>
+                            <li><strong>단검술</strong></li>
+                            <li><strong>파쿠르</strong></li>
+                        </ul>
+                        <p class="mt-2">힘 자체는 이지우와 비슷하지만, 그것을 커버하는 기술이 뛰어나다. 살려두고 싸워야 하는 것엔 약해서 죽이면 안 되는 상황에선 쩔쩔매며 적당히 골절상만 일으킨다.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 6. 인물 관계 -->
+            <section id="sec-6" class="mb-7">
+                <h2 class="section-header flex items-center gap-2 text-xl font-bold border-b border-gray-300 dark:border-gray-600 pb-1.5 mb-3 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">6.</span> 인물 관계
+                </h2>
+                <div class="section-content text-[15px] leading-relaxed space-y-3">
+                    <ul class="list-disc pl-5 space-y-2.5">
+                        <li>
+                            <strong>가족</strong>: 부모님이 신유연에게 신경을 많이 써주지 못했지만, 나름 화목했던 걸로 보인다.
+                        </li>
+                        <li>
+                            <strong>유성 스터디</strong>
+                            <ul class="list-[circle] pl-5 mt-1 space-y-1">
+                                <li><strong>이한경</strong>: 좋아하는 선생님. 이한경을 못살게 구는 남학생들에게 타박을 주며 막아설 정도로 잘 따르고 좋아한다.</li>
+                                <li><strong>윤가민</strong>: 바보 같지만 착한 친구라 생각한다. 연백파를 무너뜨리려는 그를 응원하면서도, 박건엽을 때린 건 용서하지 못한다.</li>
+                                <li><strong>이지우</strong>: 친한 친구. 괴롭힘받던 사실을 알고 구해준 적이 있다.</li>
+                                <li><strong>이준</strong>: 복도에서 마주치면 인사하는 사이다.</li>
+                                <li><strong>김세현, 최희원</strong>: 동창이지만, 접점은 크게 없는 편. 최희원과는 친해지고 싶었지만, 딱히 둘이서 대화할 자리가 없었다고 시즌 3 117화에 언급된다.</li>
+                                <li><strong>김순철</strong>: 딱히 접점은 없다.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>유성공고 학생 및 교사</strong>
+                            <ul class="list-[circle] pl-5 mt-1 space-y-1">
+                                <li><strong>이현우</strong>: 나름 친한 사이다. 회상씬에서 피한울, 마민환, 다른 여학생들 사이에 신유연과 같이 있었다.</li>
+                                <li><strong>정도훈</strong>: 박건엽이 신뢰하지만, 마음에 들어 하지 않는다. 일단 친구인 이지우의 약점을 잡아 어떻게 해보려던 돼지새끼(...)로 여기기 때문. 하도 꼽을 줘서 박건엽이 말릴 정도였다. 일방적으로 싫어한다.</li>
+                                <li><strong>천시완</strong>: 접점은 크게 없는 편이지만, 훗날 광고 촬영 중에 마주친다.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>청마고등학교</strong>
+                            <ul class="list-[circle] pl-5 mt-1 space-y-1">
+                                <li><strong>장민희</strong>: 친한 친구. 친구의 친구로 만났는데 생각보다 많이 친해져서 장민희, 최세원, 신유연, 우도아. 이렇게 모임이 있다.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>휘일고등학교</strong>
+                            <ul class="list-[circle] pl-5 mt-1 space-y-1">
+                                <li><strong>우도아</strong>: 친한 친구. 지영현이랑 알고 지낸 사이라는 사실에 상당히 당혹스러워한다. 연백파를 무서워해서 비서실 소속인 걸 더욱 숨기려 한다.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>YB</strong>
+                            <ul class="list-[circle] pl-5 mt-1 space-y-1">
+                                <li><strong>피연백</strong>: 부모님을 죽게 만든 원인.</li>
+                                <li><strong>주헌</strong>: 상사이자 자신의 보호자. 자신을 키워준 은혜에 감사하면서도 동시에 부모를 죽인 원수라는 복잡한 감정이다. 그를 죽이고 싶어 했음에도, 죽이지 못한다.</li>
+                                <li><strong>권호열</strong>: 상사라서 따르지만 그닥 접점은 없다.</li>
+                                <li><strong>오장호</strong>: 전 YB 스카우터. 잘 아는 사이는 아니다.</li>
+                                <li><strong>피한울</strong>: 도련님으로 부르며 잘 따르는 편이었다.</li>
+                                <li><strong>피한솔</strong>: 원수의 딸이고 뭐고 매우 귀여워했다.</li>
+                                <li><strong>지영현</strong>: 도련님 중 한 명. 식성이 비슷해서 종종 같이 밥을 먹으러 다닌다.</li>
+                                <li><strong>마민환</strong>: 둘이 비슷한 면모가 많아서 죽도 잘 맞는다. 도련님들 중에는 가장 친한 편.</li>
+                                <li><strong>추재황, 방상인</strong>: 도련님이지만, 별로 친하지는 않다.</li>
+                                <li><strong>안태환</strong>: 같이 일을 하는 상대지만, 언젠가 통수를 칠 것 같아 신뢰하지는 않는다.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 7. 각주 -->
+            <section id="sec-7" class="mb-2 pt-4 border-t border-gray-300 dark:border-gray-600">
+                <h2 class="section-header flex items-center gap-2 text-lg font-bold pb-1.5 mb-2 cursor-pointer select-none" onclick="toggleSection(this)">
+                    <i class="fa-solid fa-chevron-down text-xs text-gray-500 section-chevron"></i>
+                    <span class="text-[#0275d8] dark:text-[#5dade2]">7.</span> 각주
+                </h2>
+                <div class="section-content text-[13.5px] leading-relaxed space-y-1.5 text-gray-700 dark:text-gray-300">
+                    <div id="fn-1"><a onclick="jumpToRef(1)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[1]</a> 친구가 아주 많아서인 듯.</div>
+                    <div id="fn-2"><a onclick="jumpToRef(2)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[2]</a> 천성은 원래 밝은 아이가 맞긴 하다.</div>
+                    <div id="fn-3"><a onclick="jumpToRef(3)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[3]</a> 이후 비서실 소속이라 지켜본 것으로 나온다.</div>
+                    <div id="fn-4"><a onclick="jumpToRef(4)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[4]</a> 사실 안티의 진짜 번호를 알고 있었으나, 쉽게 도와줄 생각은 없었던 걸로 보인다. 그냥 좀 더 오래 사귀기 위해 가짜 미끼를 던진 것.</div>
+                    <div id="fn-5"><a onclick="jumpToRef(5)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[5]</a> 아마 마민환이 당할 것을 예상하고, 그의 핸드폰 안에 자신의 정보, 즉 신주임에 대한 정보가 있을까 걱정하는 장면으로 해석된다. 다행히 신유연에 대한 정보가 있는 업무용 핸드폰이 아니었다.</div>
+                    <div id="fn-6"><a onclick="jumpToRef(6)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[6]</a> 힌트만 주고 알아서 찾아내라는 뜻.</div>
+                    <div id="fn-7"><a onclick="jumpToRef(7)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[7]</a> 너무 달라붙고 애정공세를 하고 관심을 달라고 징징거려서 귀찮은 것도 사실이다. 그치만 그 시간을 보내며 정이 든 것도 사실.</div>
+                    <div id="fn-8"><a onclick="jumpToRef(8)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[8]</a> 위험한 정보를 다루는 일을 시킨 이유는, 언제든 제거할 수 있는 대상이라 그런 것이다.</div>
+                    <div id="fn-9"><a onclick="jumpToRef(9)" class="text-[#0275d8] dark:text-[#5dade2] font-semibold cursor-pointer hover:underline mr-1">[9]</a> 요철이 있는 의자면, 그가 알아서 밧줄을 끊고 탈출할 수 있을 거라 생각했기 때문.</div>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- 각주 팝업(모달/툴팁) -->
+    <div id="footnoteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4" onclick="closeFootnote(event)">
+        <div class="bg-white dark:bg-[#232428] border border-gray-300 dark:border-gray-600 rounded-lg shadow-xl max-w-md w-full p-4 relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-200 dark:border-gray-700">
+                <span id="footnoteModalTitle" class="font-bold text-sm text-[#00a495] dark:text-[#2bced3]">각주</span>
+                <button type="button" onclick="hideFootnoteModal()" class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-1" aria-label="닫기">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="footnoteModalBody" class="text-sm leading-relaxed text-gray-800 dark:text-gray-200"></p>
+            <div class="mt-3 flex justify-end">
+                <button id="footnoteJumpBtn" type="button" class="text-xs font-medium text-[#0275d8] dark:text-[#5dade2] hover:underline">
+                    하단 각주 목록으로 이동
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 각주 데이터
+        const FOOTNOTES = {
+            1: "친구가 아주 많아서인 듯.",
+            2: "천성은 원래 밝은 아이가 맞긴 하다.",
+            3: "이후 비서실 소속이라 지켜본 것으로 나온다.",
+            4: "사실 안티의 진짜 번호를 알고 있었으나, 쉽게 도와줄 생각은 없었던 걸로 보인다. 그냥 좀 더 오래 사귀기 위해 가짜 미끼를 던진 것.",
+            5: "아마 마민환이 당할 것을 예상하고, 그의 핸드폰 안에 자신의 정보, 즉 신주임에 대한 정보가 있을까 걱정하는 장면으로 해석된다. 다행히 신유연에 대한 정보가 있는 업무용 핸드폰이 아니었다.",
+            6: "힌트만 주고 알아서 찾아내라는 뜻.",
+            7: "너무 달라붙고 애정공세를 하고 관심을 달라고 징징거려서 귀찮은 것도 사실이다. 그치만 그 시간을 보내며 정이 든 것도 사실.",
+            8: "위험한 정보를 다루는 일을 시킨 이유는, 언제든 제거할 수 있는 대상이라 그런 것이다.",
+            9: "요철이 있는 의자면, 그가 알아서 밧줄을 끊고 탈출할 수 있을 거라 생각했기 때문."
+        };
+
+        // 다크/라이트 모드 토글
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            const isDark = html.classList.toggle('dark');
+            if (isDark) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                text.textContent = '라이트 모드';
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                text.textContent = '다크 모드';
+            }
+        }
+
+        // 개별 섹션 접기/펼치기
+        function toggleSection(headerEl) {
+            headerEl.classList.toggle('section-collapsed');
+        }
+
+        // 모든 섹션 접기/펼치기
+        let allCollapsed = false;
+        function toggleAllSections() {
+            const headers = document.querySelectorAll('.section-header');
+            const icon = document.getElementById('toggleAllIcon');
+            const text = document.getElementById('toggleAllText');
+            allCollapsed = !allCollapsed;
+            headers.forEach(h => {
+                if (allCollapsed) {
+                    h.classList.add('section-collapsed');
+                } else {
+                    h.classList.remove('section-collapsed');
+                }
+            });
+            if (allCollapsed) {
+                icon.classList.replace('fa-compress-alt', 'fa-expand-alt');
+                text.textContent = '모두 펼치기';
+            } else {
+                icon.classList.replace('fa-expand-alt', 'fa-compress-alt');
+                text.textContent = '모두 접기';
+            }
+        }
+
+        // 신유연 과거사 스포일러 폴더 토글
+        function toggleSpoiler(forceOpen = false) {
+            const content = document.getElementById('spoilerContent');
+            if (!content) return;
+            if (forceOpen) {
+                content.classList.remove('hidden');
+            } else {
+                content.classList.toggle('hidden');
+            }
+        }
+
+        // 각주 팝업 열기
+        function openFootnote(num) {
+            const modal = document.getElementById('footnoteModal');
+            const title = document.getElementById('footnoteModalTitle');
+            const body = document.getElementById('footnoteModalBody');
+            const jumpBtn = document.getElementById('footnoteJumpBtn');
+
+            title.textContent = `각주 [${num}]`;
+            body.textContent = FOOTNOTES[num] || '';
+            jumpBtn.onclick = function() {
+                hideFootnoteModal();
+                const target = document.getElementById(`fn-${num}`);
+                if (target) {
+                    const sec7Header = document.querySelector('#sec-7 .section-header');
+                    if (sec7Header && sec7Header.classList.contains('section-collapsed')) {
+                        sec7Header.classList.remove('section-collapsed');
+                    }
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    flashHighlight(target);
+                }
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFootnote(event) {
+            if (event.target.id === 'footnoteModal') {
+                hideFootnoteModal();
+            }
+        }
+
+        function hideFootnoteModal() {
+            const modal = document.getElementById('footnoteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 하단 각주에서 본문으로 이동 (각주 [8] 클릭 시 과거사 폴더 자동 펼침)
+        function jumpToRef(num) {
+            if (num === 8) {
+                toggleSpoiler(true);
+            }
+            const ref = document.getElementById(`fnref-${num}`);
+            if (ref) {
+                // 부모 섹션이 접혀 있으면 펼치기
+                const parentSection = ref.closest('section');
+                if (parentSection) {
+                    const header = parentSection.querySelector('.section-header');
+                    if (header && header.classList.contains('section-collapsed')) {
+                        header.classList.remove('section-collapsed');
+                    }
+                }
+                setTimeout(() => {
+                    ref.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    flashHighlight(ref);
+                }, 80);
+            }
+        }
+
+        // 하이라이트 효과
+        function flashHighlight(el) {
+            el.classList.remove('highlight-target');
+            void el.offsetWidth;
+            el.classList.add('highlight-target');
+        }
+
+        // ESC 키로 각주 모달 닫기
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') hideFootnoteModal();
+        });
+    </script>
+</body>
+</html>
